@@ -331,11 +331,11 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                         letterSpacing: '0.14em',
                         textTransform: 'uppercase',
                         backgroundColor:
-                          project.category === 'Commercial'
+                          project.id === 'anp-new-launch-wakad' || project.category === 'Commercial'
                             ? 'var(--accent-bronze)'
                             : 'rgba(250, 246, 240, 0.92)',
                         color:
-                          project.category === 'Commercial'
+                          project.id === 'anp-new-launch-wakad' || project.category === 'Commercial'
                             ? '#FAF6F0'
                             : 'var(--text-alabaster)',
                         border: '1px solid var(--accent-bronze-border)',
@@ -343,7 +343,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                         fontWeight: 600,
                       }}
                     >
-                      {project.category}
+                      {project.id === 'anp-new-launch-wakad' ? 'Priority Launch' : project.category}
                     </span>
                   </div>
                 </div>

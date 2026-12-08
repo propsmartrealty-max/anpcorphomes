@@ -80,6 +80,131 @@ export interface Project {
 
 export const ONGOING_PROJECTS: Project[] = [
   {
+    id: 'anp-new-launch-wakad',
+    name: 'ANP New Launch — Wakad',
+    tagline: 'Priority Pre-Launch · 4.5 Acres of Elevated Living',
+    category: 'Ultra-Luxury',
+    corridor: 'Wakad',
+    location: 'Near Kasturi Chowk / Bhumkar Nagar, Wakad, Pune',
+    reraNumber: 'EOI Priority Phase (MahaRERA Awaited)',
+    possession: 'New Launch · EOI Open',
+    carpetAreaRange: '750 – 1,200+ sq. ft.',
+    configurations: ['2 BHK', '3 BHK', '4 BHK'],
+    configSummary: '2, 3 & Select 4 BHK Sky Residences',
+    scale: '~4.5 Acres Land Parcel',
+    elevation: 'High-Rise ~35 Storeys',
+    openSpace: 'Multi-Tier Podium & Rooftop',
+    status: 'Priority New Launch',
+    heroImage: '/images/projects/ultimus-hero.jpg',
+    galleryImages: [
+      { url: '/images/projects/ultimus-hero.jpg', caption: 'ANP New Launch Wakad — High-Rise Elevation Concept' },
+      { url: '/images/projects/ultimus-overview.jpg', caption: 'Vehicle-Free Podium & Rooftop Lifestyle' },
+      { url: '/images/projects/memento-club1.jpg', caption: 'Multi-Tier Clubhouse & Pool Deck' },
+    ],
+    brochureUrl: 'https://www.anpcorp.in/ongoing-projects',
+    architecturalStyle: 'sky-deck',
+    palette: {
+      skyTop: '#0E1219',
+      skyBottom: '#2B2219',
+      accent: '#C8A46B',
+      glow: '#F2C98A',
+    },
+    narrative:
+      'ANP Corp’s flagship Priority New Launch in Wakad spans an expansive ~4.5-acre land parcel near Kasturi Chowk & Bhumkar Nagar. Rising ~35 storeys with multi-tier podium and rooftop amenities, early Expression of Interest (EOI) privileges are now open for discerning 2 & 3 BHK homebuyers.',
+    highlights: [
+      'Priority EOI Open: ₹2 Lakhs (2 BHK) | ₹5 Lakhs (3 BHK) — ANP Landmarks LLP',
+      'Expansive ~4.5-acre prime Wakad parcel near Kasturi Chowk',
+      'Soaring ~35-storey towers with multi-tier clubhouse & rooftop amenities',
+      'Indicative Launch Range: 2 BHK ₹1.10–1.25 Cr | 3 BHK ₹1.65–1.75 Cr+',
+    ],
+    amenities: [
+      'Grand Multi-Tier Clubhouse',
+      'Rooftop Sky Lounge & Observatory',
+      'Temperature-Controlled Swimming Pool',
+      'Multi-Sport Courts & Fitness Studio',
+      'EV Charging Bays Across Parking',
+      'Vehicle-Free Landscaped Podium',
+    ],
+    specifications: [
+      { category: 'EOI Priority', detail: '₹2L for 2 BHK (750–850 sq.ft.) · ₹5L for 3 BHK (1,075–1,200 sq.ft.)' },
+      { category: 'Structure', detail: 'High-rise ~35-storey earthquake-resistant monolithic RCC towers' },
+      { category: 'Smart & EV Ready', detail: 'EV charging infrastructure, smart access & acoustic glazing' },
+      { category: 'Connectivity', detail: 'Minutes from Kasturi Chowk, Bhumkar Chowk & Hinjewadi IT Park' },
+    ],
+    masterLayout: {
+      towers: 'Multi-Tower ~35-Storey High-Rise',
+      openGreens: '~4.5 Acres · Podium + Rooftop Greens',
+      zones: [
+        { code: '01', label: 'Kasturi Chowk Grand Arrival Boulevard', type: 'Arrival' },
+        { code: '02', label: 'Multi-Tier Clubhouse & Infinity Pool Deck', type: 'Clubhouse' },
+        { code: '03', label: 'Vehicle-Free Landscaped Podium & Sports', type: 'Leisure' },
+        { code: '04', label: 'Rooftop Sky Lounge & Viewing Terrace', type: 'Sky Level' },
+      ],
+    },
+    floorPlans: [
+      {
+        unitType: '2 BHK Priority',
+        carpetArea: '750 – 850 sq. ft.',
+        facing: 'East / West Vastu',
+        rooms: [
+          { name: 'Living & Dining Salon', dimensions: '11\'0" × 19\'6"' },
+          { name: 'Kitchen + Dry Balcony', dimensions: '8\'6" × 12\'0"' },
+          { name: 'Master Bedroom Suite', dimensions: '11\'0" × 13\'6"' },
+          { name: 'Guest Bedroom', dimensions: '10\'0" × 12\'0"' },
+        ],
+      },
+      {
+        unitType: '3 BHK Signature',
+        carpetArea: '1,075 – 1,200 sq. ft.',
+        facing: 'Corner Dual Aspect',
+        rooms: [
+          { name: 'Grand Living & Dining', dimensions: '12\'6" × 22\'6"' },
+          { name: 'Gourmet Kitchen + Utility', dimensions: '9\'0" × 13\'0"' },
+          { name: 'Primary Master Suite', dimensions: '12\'0" × 14\'6"' },
+          { name: 'Two Bedrooms + Sky Deck', dimensions: '10\'6" × 12\'6"' },
+        ],
+      },
+      {
+        unitType: '4 BHK Luxury (Select)',
+        carpetArea: '1,650+ sq. ft.',
+        facing: 'Panoramic Corner',
+        rooms: [
+          { name: 'Formal Living & Dining', dimensions: '14\'6" × 26\'0"' },
+          { name: 'Chef’s Kitchen + Utility', dimensions: '10\'0" × 14\'0"' },
+          { name: 'Master Suite', dimensions: '13\'0" × 16\'0"' },
+          { name: 'Three En-Suite Bedrooms', dimensions: '11\'0" × 13\'6"' },
+        ],
+      },
+    ],
+    connectivity: [
+      { place: 'Kasturi Chowk / Bhumkar Nagar', time: '2 mins' },
+      { place: 'Hinjewadi IT Park', time: '7 mins' },
+      { place: 'Mumbai–Pune Expressway', time: '4 mins' },
+      { place: 'Wakad Metro Station', time: '4 mins' },
+    ],
+    units: [
+      {
+        type: '2 BHK Priority (EOI ₹2L)',
+        carpetArea: '750 – 850 sq. ft.',
+        description: 'Indicative ₹1.10 Cr – ₹1.25 Cr+ · Early-bird unit selection',
+        tag: 'EOI Open',
+      },
+      {
+        type: '3 BHK Signature (EOI ₹5L)',
+        carpetArea: '1,075 – 1,200 sq. ft.',
+        description: 'Indicative ₹1.65 Cr – ₹1.75 Cr+ · Corner & podium views',
+        tag: 'Priority Launch',
+      },
+      {
+        type: '4 BHK Luxury (Select)',
+        carpetArea: '1,650+ sq. ft.',
+        description: 'Expansive sky residences starting upwards of ₹1.89 Cr+',
+        tag: 'Limited Inventory',
+      },
+    ],
+    featured: true,
+  },
+  {
     id: 'anp-privado',
     name: 'ANP Privado',
     tagline: 'Ten Acres of Unhurried Grandeur',
@@ -1393,7 +1518,7 @@ export const CORRIDORS: CorridorInfo[] = [
     description:
       'High-velocity residential and commercial hub at Bhumkar Chowk, offering 7-minute connectivity to Hinjewadi IT Park.',
     keyNodes: ['Bhumkar Chowk', 'Hinjewadi IT Park', 'Phoenix Marketcity'],
-    projectCount: 6,
+    projectCount: 7,
   },
   {
     name: 'Tathawade',

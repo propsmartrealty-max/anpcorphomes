@@ -14,7 +14,7 @@ export const Hero: React.FC<HeroProps> = ({ onExplorePortfolio, onSelectFlagship
   const stats = [
     { value: '30+', label: 'Years of Craftsmanship' },
     { value: '12M+', label: 'Sq. Ft. Delivered' },
-    { value: '12', label: 'Ongoing Landmarks' },
+    { value: '13', label: 'Ongoing Landmarks' },
     { value: '15,000+', label: 'Discerning Families' },
   ];
 
@@ -132,11 +132,11 @@ export const Hero: React.FC<HeroProps> = ({ onExplorePortfolio, onSelectFlagship
               style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}
             >
               <button onClick={onExplorePortfolio} className="btn-bronze">
-                Explore 12 Ongoing Projects
+                Explore 13 Ongoing Projects
                 <ArrowDownRight size={16} />
               </button>
               <button onClick={onSelectFlagship} className="btn-outline-bronze">
-                Spotlight: ANP Privado
+                Priority Launch: ANP Wakad
                 <ArrowUpRight size={16} />
               </button>
             </div>
@@ -162,16 +162,16 @@ export const Hero: React.FC<HeroProps> = ({ onExplorePortfolio, onSelectFlagship
                 marginBottom: '0.75rem',
               }}
             >
-              Featured Flagship · 01 / 08
+              Priority New Launch · 01 / 13
             </div>
             <div
               className="font-serif"
-              style={{ fontSize: '1.9rem', fontWeight: 500, marginBottom: '0.25rem' }}
+              style={{ fontSize: '1.85rem', fontWeight: 500, marginBottom: '0.25rem' }}
             >
-              ANP Privado
+              ANP New Launch — Wakad
             </div>
             <div style={{ fontSize: '0.85rem', color: 'var(--text-stone)', marginBottom: '1.25rem' }}>
-              Pan Card Club Road, Baner · 3, 4 & 5 BHK
+              Kasturi Chowk, Wakad · 2, 3 &amp; Select 4 BHK · EOI Open
             </div>
             <div
               style={{
@@ -184,18 +184,18 @@ export const Hero: React.FC<HeroProps> = ({ onExplorePortfolio, onSelectFlagship
             >
               <div>
                 <div className="font-mono" style={{ fontSize: '1.15rem', color: 'var(--text-alabaster)' }}>
-                  10+ Acres
+                  ~4.5 Acres
                 </div>
                 <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                  Master Estate
+                  Prime Wakad Parcel
                 </div>
               </div>
               <div>
                 <div className="font-mono" style={{ fontSize: '1.15rem', color: 'var(--text-alabaster)' }}>
-                  80% Open
+                  ~35 Storeys
                 </div>
                 <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                  Green Reserve
+                  EOI ₹2L / ₹5L Open
                 </div>
               </div>
             </div>

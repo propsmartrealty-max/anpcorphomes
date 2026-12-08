@@ -14,35 +14,35 @@ export const FlagshipSpotlight: React.FC<FlagshipSpotlightProps> = ({ onSelectPr
   const pillars = {
     architecture: {
       icon: Layers,
-      eyebrow: 'Structural Mastery · G + 33 Storeys',
-      title: 'Sculpted for Light, Breeze & Quietude',
-      body: 'Conceived across an expansive 10+ acre estate off Pan Card Club Road, ANP Privado dedicates 80% of its footprint to vehicle-free botanical gardens, water courts, and shaded promenades.',
+      eyebrow: 'Priority New Launch · ~4.5 Acres · ~35 Storeys',
+      title: 'Wakad’s Most Anticipated Residential Crest',
+      body: 'Strategically positioned near Kasturi Chowk & Bhumkar Nagar in Wakad, ANP Corp’s newest landmark rises ~35 storeys across a ~4.5-acre master estate — pairing rapid Hinjewadi IT Park access with multi-tier podium and rooftop living.',
       points: [
-        'Low-density tower placement for unobstructed Sahyadri views',
-        'Double-glazed acoustic facades & champagne bronze vertical fins',
-        'Zero surface vehicular traffic across the central podium',
+        'Priority EOI Privileges: ₹2 Lakhs (2 BHK) | ₹5 Lakhs (3 BHK)',
+        'High-rise ~35-storey towers with vehicle-free landscaped podium',
+        'Minutes from Kasturi Chowk, Bhumkar Chowk & Wakad Metro Station',
       ],
     },
     clubhouse: {
       icon: Sparkles,
-      eyebrow: '50,000+ Sq. Ft. Private Sanctuary',
-      title: 'A Resort-Grade Private Members’ Club',
-      body: 'Over 60 curated lifestyle amenities span an architectural clubhouse — from temperature-controlled infinity pools and Ayurveda hydrotherapy suites to private cinema salons.',
+      eyebrow: 'Multi-Tier Clubhouse & Rooftop Sky Lounge',
+      title: 'Elevated Leisure Across Podium & Sky',
+      body: 'Designed for modern global families, the development integrates a grand multi-tier clubhouse, temperature-controlled pool, sports courts, EV charging bays, and a rooftop sky observatory.',
       points: [
-        'Temperature-controlled infinity pool & sunken lounge',
-        'Executive co-working atelier & private boardrooms',
-        'Championship squash, tennis & holistic wellness spa',
+        'Grand multi-tier clubhouse & temperature-controlled pool',
+        'Rooftop sky lounge, fitness studio & multi-sport courts',
+        'EV charging infrastructure across covered parking bays',
       ],
     },
     residences: {
       icon: TreePine,
-      eyebrow: '3, 4 & 5 BHK Sky Residences',
-      title: 'Expansive Volumes & Private Decks',
-      body: 'Every residence features private elevator foyers, grand living-dining spines, and deep wrap-around decks designed for effortless entertaining and multi-generational privacy.',
+      eyebrow: '2, 3 & Select 4 BHK Sky Residences',
+      title: 'Thoughtful Proportions & Early-Bird Selection',
+      body: 'Choose from spacious 2 BHK (750–850 sq. ft.), 3 BHK (1,075–1,200 sq. ft.), and select 4 BHK luxury residences — engineered for Vastu compliance, acoustic calm, and natural cross-ventilation.',
       points: [
-        '3 BHK Sovereign, 4 BHK Imperial & 5 BHK Duplex Penthouses',
-        'Imported marble flooring & bespoke modular kitchen zones',
-        'Smart home automation & multi-tier biometric security',
+        '2 BHK (750–850 sq. ft.) · Indicative ₹1.10 Cr – ₹1.25 Cr+',
+        '3 BHK (1,075–1,200 sq. ft.) · Indicative ₹1.65 Cr – ₹1.75 Cr+',
+        'Select 4 BHK Luxury Residences starting upwards of ₹1.89 Cr+',
       ],
     },
   };
@@ -81,7 +81,7 @@ export const FlagshipSpotlight: React.FC<FlagshipSpotlightProps> = ({ onSelectPr
                 marginBottom: '0.75rem',
               }}
             >
-              01 · Flagship Spotlight
+              01 · First Priority Launch Spotlight
             </div>
             <h2
               className="font-serif"
@@ -91,9 +91,9 @@ export const FlagshipSpotlight: React.FC<FlagshipSpotlightProps> = ({ onSelectPr
                 lineHeight: 1.05,
               }}
             >
-              ANP Privado,{' '}
+              ANP New Launch,{' '}
               <span style={{ fontStyle: 'italic', color: 'var(--accent-bronze-light)' }}>
-                Baner
+                Wakad
               </span>
             </h2>
           </div>
@@ -144,10 +144,10 @@ export const FlagshipSpotlight: React.FC<FlagshipSpotlightProps> = ({ onSelectPr
             >
               <div>
                 <div className="font-mono" style={{ fontSize: '0.68rem', color: 'var(--accent-bronze)', letterSpacing: '0.16em' }}>
-                  PAN CARD CLUB ROAD · BANER
+                  KASTURI CHOWK / BHUMKAR NAGAR · WAKAD
                 </div>
                 <div style={{ fontSize: '0.9rem', fontWeight: 500 }}>
-                  10+ Acres · 80% Open Space · 60+ Amenities
+                  ~4.5 Acres · 2, 3 &amp; Select 4 BHK · EOI Open
                 </div>
               </div>
               <span
@@ -160,7 +160,7 @@ export const FlagshipSpotlight: React.FC<FlagshipSpotlightProps> = ({ onSelectPr
                   fontWeight: 600,
                 }}
               >
-                G+33
+                ~35F
               </span>
             </div>
           </div>
@@ -272,7 +272,7 @@ export const FlagshipSpotlight: React.FC<FlagshipSpotlightProps> = ({ onSelectPr
             </div>
 
             <button onClick={() => onSelectProject(flagship)} className="btn-bronze">
-              Request Privado Brochure & Floor Plans
+              Request Priority EOI &amp; Floor Plans
               <ArrowUpRight size={16} />
             </button>
           </div>
