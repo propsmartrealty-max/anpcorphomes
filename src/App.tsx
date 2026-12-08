@@ -3,6 +3,7 @@ import { CompareBar, CompareModal } from './components/CompareModal';
 import { ConciergeFooter } from './components/ConciergeFooter';
 import { CorridorsSection } from './components/CorridorsSection';
 import { EmiAndLegacySection } from './components/EmiAndLegacySection';
+import { FAQSection } from './components/FAQSection';
 import { FlagshipSpotlight } from './components/FlagshipSpotlight';
 import { Hero } from './components/Hero';
 import { DisclaimerPage, PrivacyPolicyPage } from './components/LegalPages';
@@ -15,6 +16,16 @@ import { CorridorName, ONGOING_PROJECTS, Project } from './data/projects';
 
 type AppRoute = '/' | '/disclaimer' | '/privacy-policy';
 
+const DEFAULT_TITLE =
+  'ANP Corp Pune | Residential & Commercial Projects — Wakad, Baner, Balewadi, Punawale';
+const DEFAULT_DESCRIPTION =
+  'Explore ANP Corp’s ongoing residential and commercial projects across Pune West: ANP New Launch Wakad, ANP Privado Baner, ANP Universe & Atlantis Balewadi, ANP Autograph Punawale, ANP Memento, Ultimus, Retreat, Bizsquare, Landmark, THINQ & Commerce Centre.';
+
+function findProjectByPath(pathname: string): Project | null {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  return ONGOING_PROJECTS.find((p) => p.slug.replace(/\/+$/, '') === clean) || null;
+}
+
 function normalizePath(pathname: string): AppRoute {
   if (pathname === '/disclaimer' || pathname === '/disclaimer/') return '/disclaimer';
   if (pathname === '/privacy-policy' || pathname === '/privacy-policy/') return '/privacy-policy';
@@ -23,18 +34,70 @@ function normalizePath(pathname: string): AppRoute {
 
 export function App() {
   const [route, setRoute] = useState<AppRoute>(() => normalizePath(window.location.pathname));
-  const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const [activeProject, setActiveProject] = useState<Project | null>(() =>
+    findProjectByPath(window.location.pathname)
+  );
   const [selectedCorridor, setSelectedCorridor] = useState<CorridorName | 'All'>('All');
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
 
+  // Sync dynamic <title> & <meta name="description"> for Google SEO compliance
   useEffect(() => {
-    const onPopState = () => setRoute(normalizePath(window.location.pathname));
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (route === '/disclaimer') {
+      document.title = 'Disclaimer & MahaRERA Notice | ANP Corp Homes Pune';
+      metaDesc?.setAttribute(
+        'content',
+        'Official MahaRERA verification notice, artistic impression disclaimer, and legal terms for ANP Corp Homes Pune.'
+      );
+    } else if (route === '/privacy-policy') {
+      document.title = 'Privacy Policy | ANP Corp Homes Pune';
+      metaDesc?.setAttribute(
+        'content',
+        'Privacy Policy, inquiry data protection, and Google advertising cookie disclosures for ANP Corp Homes Pune.'
+      );
+    } else if (activeProject) {
+      document.title = activeProject.seoTitle;
+      metaDesc?.setAttribute('content', activeProject.seoDescription);
+    } else {
+      document.title = DEFAULT_TITLE;
+      metaDesc?.setAttribute('content', DEFAULT_DESCRIPTION);
+    }
+  }, [route, activeProject]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const p = window.location.pathname;
+      const proj = findProjectByPath(p);
+      if (proj) {
+        setRoute('/');
+        setActiveProject(proj);
+      } else {
+        setActiveProject(null);
+        setRoute(normalizePath(p));
+      }
+    };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  const openProjectDossier = (project: Project) => {
+    setRoute('/');
+    setActiveProject(project);
+    if (window.location.pathname !== project.slug) {
+      window.history.pushState({}, '', project.slug);
+    }
+  };
+
+  const closeProjectDossier = () => {
+    setActiveProject(null);
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/');
+    }
+  };
+
   const navigateTo = (nextRoute: AppRoute, sectionId?: string) => {
+    setActiveProject(null);
     if (window.location.pathname !== nextRoute) {
       window.history.pushState({}, '', nextRoute);
     }
@@ -98,18 +161,18 @@ export function App() {
         <main>
           <Hero
             onExplorePortfolio={() => scrollTo('portfolio')}
-            onSelectFlagship={() => setActiveProject(ONGOING_PROJECTS[0])}
+            onSelectFlagship={() => openProjectDossier(ONGOING_PROJECTS[0])}
           />
 
           <ArchitecturalMarquee />
 
           <ScrollReveal>
-            <FlagshipSpotlight onSelectProject={setActiveProject} />
+            <FlagshipSpotlight onSelectProject={openProjectDossier} />
           </ScrollReveal>
 
           <ScrollReveal>
             <PortfolioGrid
-              onSelectProject={setActiveProject}
+              onSelectProject={openProjectDossier}
               selectedCorridor={selectedCorridor}
               onChangeCorridor={setSelectedCorridor}
               compareIds={compareIds}
@@ -127,6 +190,10 @@ export function App() {
 
           <ScrollReveal>
             <PhilosophySection />
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <FAQSection />
           </ScrollReveal>
         </main>
       )}
@@ -146,12 +213,12 @@ export function App() {
             projects={compareProjects}
             isOpen={compareOpen}
             onClose={() => setCompareOpen(false)}
-            onSelectProject={setActiveProject}
+            onSelectProject={openProjectDossier}
           />
 
           <ProjectDossierModal
             project={activeProject}
-            onClose={() => setActiveProject(null)}
+            onClose={closeProjectDossier}
           />
         </>
       )}

@@ -97,15 +97,15 @@ export const ConciergeFooter: React.FC<ConciergeFooterProps> = ({ onNavigate }) 
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <Phone size={16} style={{ color: 'var(--accent-bronze)' }} />
-                <span className="font-mono">+91 20 6708 9900</span>
+                <span className="font-mono">+91 77440 09295</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <Mail size={16} style={{ color: 'var(--accent-bronze)' }} />
-                <span>concierge@anpcorphomes.in</span>
+                <span>propsmartrealty@gmail.com</span>
               </div>
               <div style={{ marginTop: '0.5rem' }}>
                 <a
-                  href="https://wa.me/912067089900?text=Hello%20ANP%20Corp%20Concierge%2C%20I%20would%20like%20details%20on%20your%20ongoing%20projects%20in%20Pune."
+                  href="https://wa.me/917744009295?text=Hello%20ANP%20Corp%20Concierge%2C%20I%20would%20like%20details%20on%20your%20ongoing%20projects%20in%20Pune."
                   target="_blank"
                   rel="noreferrer"
                   className="btn-outline-bronze"

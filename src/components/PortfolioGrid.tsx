@@ -28,7 +28,15 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
     'Commercial',
   ];
 
-  const corridors: (CorridorName | 'All')[] = ['All', 'Baner', 'Balewadi', 'Wakad', 'Tathawade', 'Pimple Nilakh'];
+  const corridors: (CorridorName | 'All')[] = [
+    'All',
+    'Baner',
+    'Balewadi',
+    'Wakad',
+    'Tathawade',
+    'Pimple Saudagar',
+    'Pimple Nilakh',
+  ];
 
   const filteredProjects = useMemo(() => {
     return ONGOING_PROJECTS.filter((project) => {

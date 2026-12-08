@@ -590,7 +590,7 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({ projec
                     Confirm Private Viewing Request
                   </button>
                   <a
-                    href={`https://wa.me/912067089900?text=${encodeURIComponent(`Hello ANP Corp Concierge, I would like to request the brochure and schedule a private viewing for ${project.name} (${project.corridor}).`)}`}
+                    href={`https://wa.me/917744009295?text=${encodeURIComponent(`Hello ANP Corp Concierge, I would like to request the brochure and schedule a private viewing for ${project.name} (${project.corridor}).`)}`}
                     target="_blank"
                     rel="noreferrer"
                     className="btn-outline-bronze"

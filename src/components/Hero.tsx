@@ -14,7 +14,7 @@ export const Hero: React.FC<HeroProps> = ({ onExplorePortfolio, onSelectFlagship
   const stats = [
     { value: '30+', label: 'Years of Craftsmanship' },
     { value: '12M+', label: 'Sq. Ft. Delivered' },
-    { value: '13', label: 'Ongoing Landmarks' },
+    { value: '14', label: 'Ongoing Landmarks' },
     { value: '15,000+', label: 'Discerning Families' },
   ];
 
@@ -132,7 +132,7 @@ export const Hero: React.FC<HeroProps> = ({ onExplorePortfolio, onSelectFlagship
               style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}
             >
               <button onClick={onExplorePortfolio} className="btn-bronze">
-                Explore 13 Ongoing Projects
+                Explore 14 Ongoing Projects
                 <ArrowDownRight size={16} />
               </button>
               <button onClick={onSelectFlagship} className="btn-outline-bronze">
@@ -162,7 +162,7 @@ export const Hero: React.FC<HeroProps> = ({ onExplorePortfolio, onSelectFlagship
                 marginBottom: '0.75rem',
               }}
             >
-              Priority New Launch · 01 / 13
+              Priority New Launch · 01 / 14
             </div>
             <div
               className="font-serif"

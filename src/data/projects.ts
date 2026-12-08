@@ -1,5 +1,12 @@
 export type ProjectCategory = 'Ultra-Luxury' | 'Signature Residences' | 'Commercial';
-export type CorridorName = 'Baner' | 'Balewadi' | 'Wakad' | 'Tathawade' | 'Pimple Nilakh';
+export type CorridorName =
+  | 'Baner'
+  | 'Balewadi'
+  | 'Wakad'
+  | 'Tathawade'
+  | 'Punawale'
+  | 'Pimple Saudagar'
+  | 'Pimple Nilakh';
 
 export interface ProjectUnit {
   type: string;
@@ -28,6 +35,9 @@ export interface FloorPlanDetail {
 
 export interface Project {
   id: string;
+  slug: string;
+  seoTitle: string;
+  seoDescription: string;
   name: string;
   tagline: string;
   category: ProjectCategory;
@@ -80,6 +90,9 @@ export interface Project {
 export const ONGOING_PROJECTS: Project[] = [
   {
     id: 'anp-new-launch-wakad',
+    slug: '/anp-new-launch-wakad/',
+    seoTitle: 'ANP New Launch Wakad | 2, 3 & 4 BHK Homes Near Kasturi Chowk, Pune',
+    seoDescription: 'Explore ANP New Launch in Wakad near Kasturi Chowk & Bhumkar Nagar: ~4.5 acres, ~35 storeys, 2 BHK (750–850 sq.ft.) & 3 BHK (1,075–1,200 sq.ft.) with EOI privileges.',
     name: 'ANP New Launch — Wakad',
     tagline: 'Priority Pre-Launch · 4.5 Acres of Elevated Living',
     category: 'Ultra-Luxury',
@@ -204,6 +217,9 @@ export const ONGOING_PROJECTS: Project[] = [
   },
   {
     id: 'anp-privado',
+    slug: '/anp-privado-baner/',
+    seoTitle: 'ANP Privado Baner | 3, 4 & 5 BHK Luxury Residences on Pan Card Club Road',
+    seoDescription: 'ANP Privado on Pan Card Club Road, Baner, Pune: 10+ acres, 80% open space, 50,000+ sq.ft. clubhouse, 3, 4 & 5 BHK sky residences (1,276–4,850 sq.ft.). MahaRERA PR1260002500840.',
     name: 'ANP Privado',
     tagline: 'Ten Acres of Unhurried Grandeur',
     category: 'Ultra-Luxury',
@@ -336,6 +352,9 @@ export const ONGOING_PROJECTS: Project[] = [
   },
   {
     id: 'anp-universe',
+    slug: '/anp-universe-balewadi/',
+    seoTitle: 'ANP Universe Balewadi | 2, 3 & 4 BHK Luxury Flats & Simplex in Pune',
+    seoDescription: 'ANP Universe near Balewadi High Street, Pune: 15-acre mixed development, 5 towers, 2.5-acre central podium, 2, 3 & 4 BHK homes (819–3,895 sq.ft.). MahaRERA P52100030318.',
     name: 'ANP Universe',
     tagline: 'Where the Skyline Meets the Infinity Edge',
     category: 'Ultra-Luxury',
@@ -460,6 +479,9 @@ export const ONGOING_PROJECTS: Project[] = [
   },
   {
     id: 'anp-autograph',
+    slug: '/anp-autograph-punawale/',
+    seoTitle: 'ANP Autograph Punawale | 2, 3 & 4 BHK Flats on Aundh-Ravet BRTS Road',
+    seoDescription: 'ANP Autograph on Aundh-Ravet BRTS Road (Punawale–Tathawade), Pune: 2, 3 & 4 BHK residences (846–1,777 sq.ft.) with 45+ amenities. MahaRERA P52100051641.',
     name: 'ANP Autograph',
     tagline: 'Architectural Geometry Carved in Light',
     category: 'Signature Residences',
@@ -584,6 +606,9 @@ export const ONGOING_PROJECTS: Project[] = [
   },
   {
     id: 'anp-memento',
+    slug: '/anp-memento-wakad/',
+    seoTitle: 'ANP Memento Wakad | 2, 2.5, 3 & 3.5 BHK Flats Near Bhumkar Chowk',
+    seoDescription: 'ANP Memento near Bhumkar Chowk, Wakad, Pune: 4 towers, G+3P+23 storeys, 1.25-acre podium, 2 to 3.5 BHK homes (749–1,201 sq.ft.). MahaRERA P52100026219.',
     name: 'ANP Memento',
     tagline: 'Crafted Moments at the Heart of Wakad',
     category: 'Signature Residences',
@@ -708,6 +733,9 @@ export const ONGOING_PROJECTS: Project[] = [
   },
   {
     id: 'anp-ultimus',
+    slug: '/anp-ultimus-wakad/',
+    seoTitle: 'ANP Ultimus Wakad | 2, 2.5, 3 & 3.5 BHK Smart Homes Near Wakad Metro',
+    seoDescription: 'ANP Ultimus in Wakad, Pune: smart 2, 2.5, 3 & 3.5 BHK apartments (841–1,233 sq.ft.) minutes from Wakad Metro & Hinjewadi IT Park. MahaRERA P52100047835.',
     name: 'ANP Ultimus',
     tagline: 'Elevated Vertical Living in Wakad',
     category: 'Signature Residences',
@@ -832,6 +860,9 @@ export const ONGOING_PROJECTS: Project[] = [
   },
   {
     id: 'anp-atlantis',
+    slug: '/anp-atlantis-balewadi/',
+    seoTitle: 'ANP Atlantis Balewadi | 2, 3 & 4 BHK Boutique Luxury Flats in Pune',
+    seoDescription: 'ANP Atlantis in Balewadi near Jupiter Hospital, Pune: 2, 3 & 4 BHK boutique luxury homes (803–2,003 sq.ft.) with water-court podium. MahaRERA P52100024229.',
     name: 'ANP Atlantis',
     tagline: 'Fluid Forms & Serene Courtyard Living',
     category: 'Ultra-Luxury',
@@ -956,6 +987,9 @@ export const ONGOING_PROJECTS: Project[] = [
   },
   {
     id: 'anp-retreat',
+    slug: '/anp-retreat-wakad/',
+    seoTitle: 'ANP Retreat Wakad | Spacious 1 BHK Apartments Near Bhumkar Chowk',
+    seoDescription: 'ANP Retreat near Bhumkar Chowk, Wakad, Pune: spacious 492 sq.ft. 1 BHK apartments with rooftop leisure terrace & high rental yield. MahaRERA P52100034557.',
     name: 'ANP Retreat',
     tagline: 'Compact Luxury, Thoughtfully Perfected',
     category: 'Signature Residences',
@@ -1046,6 +1080,9 @@ export const ONGOING_PROJECTS: Project[] = [
   },
   {
     id: 'anp-bizsquare',
+    slug: '/anp-bizsquare-wakad/',
+    seoTitle: 'ANP Bizsquare Wakad | Grade-A Offices & High-Street Showrooms at Bhumkar Chowk',
+    seoDescription: 'ANP Bizsquare at Bhumkar Chowk, Wakad, Pune: double-height showrooms & Grade-A office spaces (306–3,150 sq.ft.). MahaRERA P52100055995.',
     name: 'ANP Bizsquare',
     tagline: 'The New Commercial Crest of Wakad',
     category: 'Commercial',
@@ -1153,6 +1190,9 @@ export const ONGOING_PROJECTS: Project[] = [
   },
   {
     id: 'anp-landmark',
+    slug: '/anp-landmark-wakad/',
+    seoTitle: 'ANP Landmark Wakad | Retail Shops, Showrooms & Commercial Offices',
+    seoDescription: 'ANP Landmark in Wakad, Pune: high-street retail shops, showrooms & commercial office suites (350–2,800 sq.ft.) near Bhumkar Chowk & Hinjewadi.',
     name: 'ANP Landmark',
     tagline: 'Thoughtfully Crafted Retail & Enterprise Hub',
     category: 'Commercial',
@@ -1242,6 +1282,9 @@ export const ONGOING_PROJECTS: Project[] = [
   },
   {
     id: 'anp-universe-commercial',
+    slug: '/anp-universe-commercial-balewadi/',
+    seoTitle: 'ANP Universe Commercial Balewadi | Grade-A Business Park & Offices',
+    seoDescription: 'ANP Universe Commercial Towers in Balewadi, Pune: Grade-A corporate offices (550–4,500 sq.ft.) in a 15-acre mixed-use hub near Balewadi High Street.',
     name: 'ANP Universe Commercial',
     tagline: 'Balewadi’s Premier Business Park',
     category: 'Commercial',
@@ -1319,6 +1362,9 @@ export const ONGOING_PROJECTS: Project[] = [
   },
   {
     id: 'anp-qrate',
+    slug: '/anp-qrate-pimple-nilakh/',
+    seoTitle: 'ANP Qrate Pimple Nilakh | Boutique Showrooms & Commercial Spaces',
+    seoDescription: 'ANP Qrate in Pimple Nilakh, Pune: limited-edition high-street showrooms & boutique commercial offices (800–3,200 sq.ft.) near Aundh & Baner.',
     name: 'ANP Qrate',
     tagline: 'Curated Exclusivity in Pimple Nilakh',
     category: 'Commercial',
@@ -1396,7 +1442,10 @@ export const ONGOING_PROJECTS: Project[] = [
   },
   {
     id: 'anp-thinq',
-    name: 'ANP Thinq',
+    slug: '/anp-thinq-balewadi/',
+    seoTitle: 'ANP THINQ Balewadi | Commercial Tech Park & Smart Office Spaces, Pune',
+    seoDescription: 'ANP THINQ in Balewadi–Wakad corridor, Pune: next-generation IT/tech park & smart office spaces (450–2,400 sq.ft.) with modern corporate amenities.',
+    name: 'ANP THINQ',
     tagline: 'Next-Generation Smart Workspaces',
     category: 'Commercial',
     corridor: 'Wakad',
@@ -1471,6 +1520,87 @@ export const ONGOING_PROJECTS: Project[] = [
       { type: 'Smart Office Suite', carpetArea: '450 – 2,400 sq. ft.', description: 'Flexible smart workspaces for growing enterprises', tag: 'Smart Office' },
     ],
   },
+  {
+    id: 'anp-commerce-centre',
+    slug: '/anp-commerce-centre-pimple-saudagar/',
+    seoTitle: 'ANP Commerce Centre Pimple Saudagar | Offices, Retail Shops & Showrooms',
+    seoDescription: 'ANP Commerce Centre in Pimple Saudagar, Pune: commercial office spaces, retail shops & showrooms (400–2,800 sq.ft.) with strong rental yield & connectivity.',
+    name: 'ANP Commerce Centre',
+    tagline: 'Prime Commercial Address in Pimple Saudagar',
+    category: 'Commercial',
+    corridor: 'Pimple Saudagar',
+    location: 'Pimple Saudagar, Pune West',
+    reraNumber: 'MahaRERA Registered',
+    possession: 'Ongoing Commercial',
+    carpetAreaRange: '400 – 2,800 sq. ft.',
+    configurations: ['Offices', 'Showrooms'],
+    configSummary: 'Retail Shops, Showrooms & Office Spaces',
+    scale: 'High-Visibility Commercial Hub',
+    elevation: 'Contemporary Retail & Office Tower',
+    openSpace: 'High-Street Forecourt',
+    status: 'Ongoing Commercial',
+    heroImage: '/images/projects/bizsquare-bnr.jpg',
+    galleryImages: [
+      { url: '/images/projects/bizsquare-bnr.jpg', caption: 'ANP Commerce Centre — Pimple Saudagar' },
+    ],
+    architecturalStyle: 'commercial-atrium',
+    palette: { skyTop: '#0B0F17', skyBottom: '#1B2536', accent: '#C8A46B', glow: '#88C4FF' },
+    narrative:
+      'Anchored in the thriving residential and retail hub of Pimple Saudagar, ANP Commerce Centre offers high-visibility retail shops, showrooms, and modern office spaces engineered for strong rental yield and long-term capital appreciation.',
+    highlights: [
+      'Dense affluent residential catchment in Pimple Saudagar',
+      'Street-facing retail shops, showrooms & flexible office suites',
+      'Ample customer parking & high-speed elevator access',
+      'Minutes from Rahatani, Wakad, Aundh & Nashik Phata',
+    ],
+    amenities: [
+      'High-Street Retail Frontage',
+      'Modern Corporate Lobby',
+      '100% DG Power Backup',
+      'Dedicated Visitor Parking',
+      '24/7 CCTV Surveillance',
+      'High-Speed Elevators',
+    ],
+    specifications: [
+      { category: 'Facade', detail: 'Toughened glass showroom frontage with contemporary cladding' },
+      { category: 'Floor Plates', detail: 'Flexible column-free bays for offices & retail brands' },
+      { category: 'Utilities', detail: 'Dedicated washroom & pantry provisions per unit' },
+      { category: 'Safety', detail: 'Fire-fighting sprinklers, alarms & gated access' },
+    ],
+    masterLayout: {
+      towers: 'Commercial & Retail Block',
+      openGreens: 'Pedestrian Retail Forecourt',
+      zones: [
+        { code: '01', label: 'Pimple Saudagar High-Street Retail', type: 'Retail' },
+        { code: '02', label: 'Upper-Level Office Suites', type: 'Enterprise' },
+        { code: '03', label: 'Customer Drop-Off & Plaza', type: 'Arrival' },
+        { code: '04', label: 'Basement & Surface Parking', type: 'Infra' },
+      ],
+    },
+    floorPlans: [
+      {
+        unitType: 'Showroom / Office Bay',
+        carpetArea: '400 – 2,800 sq. ft.',
+        facing: 'Main Road Frontage',
+        rooms: [
+          { name: 'Primary Commercial Floor', dimensions: '20\'0" × 34\'0"' },
+          { name: 'Executive Cabin / Store', dimensions: '10\'0" × 12\'0"' },
+          { name: 'Pantry & Washroom Core', dimensions: '6\'0" × 8\'0"' },
+          { name: 'Signage Fascia Zone', dimensions: '20\'0" Wide' },
+        ],
+      },
+    ],
+    connectivity: [
+      { place: 'Kunal Icon / Pimple Saudagar', time: '2 mins' },
+      { place: 'Wakad & Bhumkar Chowk', time: '8 mins' },
+      { place: 'Aundh', time: '10 mins' },
+      { place: 'Hinjewadi IT Park', time: '14 mins' },
+    ],
+    units: [
+      { type: 'Retail Shop & Showroom', carpetArea: '600 – 2,800 sq. ft.', description: 'High-visibility street frontage in Pimple Saudagar', tag: 'Prime Retail' },
+      { type: 'Office Space', carpetArea: '400 – 1,400 sq. ft.', description: 'Modern commercial suites for clinics, firms & studios', tag: 'High Yield' },
+    ],
+  },
 ];
 
 export interface CorridorInfo {
@@ -1515,6 +1645,14 @@ export const CORRIDORS: CorridorInfo[] = [
     projectCount: 1,
   },
   {
+    name: 'Pimple Saudagar',
+    subtitle: 'Retail & Office Catchment',
+    description:
+      'Established affluent micro-market anchored by Spot 18 Mall, Royal Imperio, and ANP Commerce Centre.',
+    keyNodes: ['Pimple Saudagar Main Rd', 'Spot 18 Mall', 'Rahatani Link'],
+    projectCount: 1,
+  },
+  {
     name: 'Pimple Nilakh',
     subtitle: 'Affluent Retail Catchment',
     description:
@@ -1533,10 +1671,49 @@ export interface DeliveredLandmark {
 }
 
 export const DELIVERED_LANDMARKS: DeliveredLandmark[] = [
-  { name: 'ANP Atlantis Phase I', location: 'Balewadi, Pune', category: 'Luxury Residences', scale: '2 & 3 BHK Enclave', year: 'Delivered' },
-  { name: 'ANP Royal Heritage', location: 'Pune West', category: 'Residential', scale: 'Premium Towers', year: 'Delivered' },
-  { name: 'ANP Business & Hospitality', location: 'Wakad / Aundh Belt', category: 'Commercial & Hospitality', scale: 'Hilton / Royal Hostel', year: 'Operational' },
-  { name: '12M+ Sq. Ft. Legacy', location: 'Across Pune Since 1996', category: '15,000+ Families', scale: 'On-Time Track Record', year: '1996 – Present' },
+  { name: 'Royal Homes & Royal Grandeur', location: 'Aundh, Pune', category: '3, 4 & 5 BHK Duplexes', scale: 'Flagship Aundh Estates', year: 'Delivered' },
+  { name: 'Royal Grace, Heights & Impressions', location: 'Aundh, Pune', category: '2, 3 & 4 BHK', scale: 'Prime Aundh Residences', year: 'Delivered' },
+  { name: 'Royal Residency & Royal Retreat', location: 'Aundh Road, Khadki', category: 'Residential & Commercial', scale: '2 & 3 BHK + Retail', year: 'Delivered' },
+  { name: 'Royal Arcade', location: 'Bopodi, Pune', category: 'Residential', scale: '1 & 2 BHK Homes', year: 'Delivered' },
+  { name: 'Royal Glory, Entrada & Grande', location: 'Wakad, Pune', category: 'Residential', scale: '2 & 3 BHK Communities', year: 'Delivered' },
+  { name: 'Royal Meadows, Majestic, Mystic & Elegance', location: 'Rahatani, Pune', category: 'Residential & Commercial', scale: '1 & 2 BHK + Retail', year: 'Delivered' },
+  { name: 'Royal Imperio, Tranquil, Radiance & Avenue', location: 'Pimple Saudagar', category: 'Mixed-Use & Commercial', scale: '2 & 3 BHK + Showrooms', year: 'Delivered' },
+  { name: 'Spot 18 Mall & ANP One (Royal Spaces)', location: 'Pimple Saudagar & Baner', category: 'Retail & Multiplex', scale: 'Commercial Landmarks', year: 'Delivered' },
+  { name: 'ANP Royal Hostel & Euro School', location: 'Tathawade & Wakad', category: 'Education & Student Living', scale: 'Institutional Ventures', year: 'Operational' },
+  { name: 'ANP Essentia & Hilton Hospitality', location: 'Wakad, Pune', category: 'Hospitality', scale: 'Business & Luxury Stay', year: 'Ventures' },
+];
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: 'What are the ongoing residential projects by ANP Corp in Pune West?',
+    answer:
+      'ANP Corp’s ongoing residential portfolio includes ANP New Launch — Wakad (2, 3 & select 4 BHK near Kasturi Chowk), ANP Privado on Pan Card Club Road in Baner (3, 4 & 5 BHK), ANP Universe and ANP Atlantis in Balewadi (2, 3 & 4 BHK), ANP Autograph on Aundh–Ravet BRTS Road in Punawale–Tathawade (2, 3 & 4 BHK), and ANP Memento, ANP Ultimus (2–3.5 BHK), and ANP Retreat (1 BHK) in Wakad.',
+  },
+  {
+    question: 'Which ANP Corp commercial and IT park projects are available for investment?',
+    answer:
+      'ANP Corp offers Grade-A office spaces, high-street retail shops, and showrooms across ANP Bizsquare and ANP Landmark in Wakad, ANP Universe Commercial and ANP THINQ in Balewadi, ANP Commerce Centre in Pimple Saudagar, and ANP Qrate in Pimple Nilakh.',
+  },
+  {
+    question: 'Which ANP Corp projects are closest to Hinjewadi IT Park and Wakad Metro?',
+    answer:
+      'ANP New Launch — Wakad, ANP Ultimus, ANP Memento, ANP Retreat, ANP Bizsquare, and ANP Landmark in Wakad are within 3 to 9 minutes of Hinjewadi IT Park, Bhumkar Chowk, Mumbai–Pune Expressway, and Wakad Metro Station.',
+  },
+  {
+    question: 'How can buyers verify MahaRERA registration numbers for ANP Corp projects?',
+    answer:
+      'Each registered project’s MahaRERA ID (such as PR1260002500840 for ANP Privado, P52100030318 for ANP Universe, P52100051641 for ANP Autograph, P52100026219 for ANP Memento, P52100047835 for ANP Ultimus, P52100024229 for ANP Atlantis, P52100034557 for ANP Retreat, and P52100055995 for ANP Bizsquare) can be verified directly on maharera.mahaonline.gov.in.',
+  },
+  {
+    question: 'What is ANP Corp’s delivered track record in Aundh, Wakad, Rahatani, and Pimple Saudagar?',
+    answer:
+      'Since 1996, ANP Corp has delivered 12M+ sq. ft. across 15,000+ families, including Royal Homes, Royal Grace, and Royal Grandeur in Aundh, Royal Glory and Royal Entrada in Wakad, Royal Meadows and Royal Majestic in Rahatani, Royal Imperio and Spot 18 Mall in Pimple Saudagar, ANP One in Baner, and Euro School in Wakad.',
+  },
 ];
 
 export interface TestimonialItem {
