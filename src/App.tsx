@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CompareBar, CompareModal } from './components/CompareModal';
 import { ConciergeFooter } from './components/ConciergeFooter';
 import { CorridorsSection } from './components/CorridorsSection';
 import { EmiAndLegacySection } from './components/EmiAndLegacySection';
 import { FlagshipSpotlight } from './components/FlagshipSpotlight';
 import { Hero } from './components/Hero';
+import { DisclaimerPage, PrivacyPolicyPage } from './components/LegalPages';
 import { Navbar } from './components/Navbar';
 import { PhilosophySection } from './components/PhilosophySection';
 import { PortfolioGrid } from './components/PortfolioGrid';
@@ -12,17 +13,47 @@ import { ProjectDossierModal } from './components/ProjectDossierModal';
 import { ArchitecturalMarquee, ScrollProgressBar, ScrollReveal } from './components/ScrollReveal';
 import { CorridorName, ONGOING_PROJECTS, Project } from './data/projects';
 
+type AppRoute = '/' | '/disclaimer' | '/privacy-policy';
+
+function normalizePath(pathname: string): AppRoute {
+  if (pathname === '/disclaimer' || pathname === '/disclaimer/') return '/disclaimer';
+  if (pathname === '/privacy-policy' || pathname === '/privacy-policy/') return '/privacy-policy';
+  return '/';
+}
+
 export function App() {
+  const [route, setRoute] = useState<AppRoute>(() => normalizePath(window.location.pathname));
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [selectedCorridor, setSelectedCorridor] = useState<CorridorName | 'All'>('All');
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
 
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+  useEffect(() => {
+    const onPopState = () => setRoute(normalizePath(window.location.pathname));
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigateTo = (nextRoute: AppRoute, sectionId?: string) => {
+    if (window.location.pathname !== nextRoute) {
+      window.history.pushState({}, '', nextRoute);
     }
+    setRoute(nextRoute);
+    if (sectionId) {
+      setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const scrollTo = (id: string) => {
+    if (route !== '/') {
+      navigateTo('/', id);
+      return;
+    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleSelectCorridor = (corridor: CorridorName) => {
@@ -44,63 +75,86 @@ export function App() {
     <div style={{ minHeight: '100vh', position: 'relative' }}>
       <div className="grain-overlay" aria-hidden="true" />
       <ScrollProgressBar />
-      <Navbar onOpenConcierge={() => scrollTo('concierge')} />
+      <Navbar
+        onOpenConcierge={() => scrollTo('concierge')}
+        onNavigateHome={(section) => navigateTo('/', section)}
+      />
 
-      <main>
-        <Hero
-          onExplorePortfolio={() => scrollTo('portfolio')}
-          onSelectFlagship={() => setActiveProject(ONGOING_PROJECTS[0])}
+      {route === '/disclaimer' && (
+        <DisclaimerPage
+          onBackHome={() => navigateTo('/')}
+          onNavigate={(path) => navigateTo(path)}
         />
+      )}
 
-        <ArchitecturalMarquee />
+      {route === '/privacy-policy' && (
+        <PrivacyPolicyPage
+          onBackHome={() => navigateTo('/')}
+          onNavigate={(path) => navigateTo(path)}
+        />
+      )}
 
-        <ScrollReveal>
-          <FlagshipSpotlight onSelectProject={setActiveProject} />
-        </ScrollReveal>
-
-        <ScrollReveal>
-          <PortfolioGrid
-            onSelectProject={setActiveProject}
-            selectedCorridor={selectedCorridor}
-            onChangeCorridor={setSelectedCorridor}
-            compareIds={compareIds}
-            onToggleCompare={handleToggleCompare}
+      {route === '/' && (
+        <main>
+          <Hero
+            onExplorePortfolio={() => scrollTo('portfolio')}
+            onSelectFlagship={() => setActiveProject(ONGOING_PROJECTS[0])}
           />
-        </ScrollReveal>
 
-        <ScrollReveal>
-          <CorridorsSection onSelectCorridor={handleSelectCorridor} />
-        </ScrollReveal>
+          <ArchitecturalMarquee />
 
-        <ScrollReveal>
-          <EmiAndLegacySection />
-        </ScrollReveal>
+          <ScrollReveal>
+            <FlagshipSpotlight onSelectProject={setActiveProject} />
+          </ScrollReveal>
 
-        <ScrollReveal>
-          <PhilosophySection />
-        </ScrollReveal>
-      </main>
+          <ScrollReveal>
+            <PortfolioGrid
+              onSelectProject={setActiveProject}
+              selectedCorridor={selectedCorridor}
+              onChangeCorridor={setSelectedCorridor}
+              compareIds={compareIds}
+              onToggleCompare={handleToggleCompare}
+            />
+          </ScrollReveal>
 
-      <ConciergeFooter />
+          <ScrollReveal>
+            <CorridorsSection onSelectCorridor={handleSelectCorridor} />
+          </ScrollReveal>
 
-      <CompareBar
-        projects={compareProjects}
-        onRemove={(id) => setCompareIds((prev) => prev.filter((x) => x !== id))}
-        onClear={() => setCompareIds([])}
-        onOpenCompare={() => setCompareOpen(true)}
-      />
+          <ScrollReveal>
+            <EmiAndLegacySection />
+          </ScrollReveal>
 
-      <CompareModal
-        projects={compareProjects}
-        isOpen={compareOpen}
-        onClose={() => setCompareOpen(false)}
-        onSelectProject={setActiveProject}
-      />
+          <ScrollReveal>
+            <PhilosophySection />
+          </ScrollReveal>
+        </main>
+      )}
 
-      <ProjectDossierModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-      />
+      <ConciergeFooter onNavigate={(path) => navigateTo(path)} />
+
+      {route === '/' && (
+        <>
+          <CompareBar
+            projects={compareProjects}
+            onRemove={(id) => setCompareIds((prev) => prev.filter((x) => x !== id))}
+            onClear={() => setCompareIds([])}
+            onOpenCompare={() => setCompareOpen(true)}
+          />
+
+          <CompareModal
+            projects={compareProjects}
+            isOpen={compareOpen}
+            onClose={() => setCompareOpen(false)}
+            onSelectProject={setActiveProject}
+          />
+
+          <ProjectDossierModal
+            project={activeProject}
+            onClose={() => setActiveProject(null)}
+          />
+        </>
+      )}
     </div>
   );
 }

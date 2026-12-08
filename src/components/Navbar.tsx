@@ -3,9 +3,10 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   onOpenConcierge: () => void;
+  onNavigateHome?: (hash?: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenConcierge }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenConcierge, onNavigateHome }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -50,7 +51,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConcierge }) => {
       >
         {/* Official Brand Logo + Wordmark */}
         <a
-          href="#"
+          href="/"
+          onClick={(e) => {
+            if (onNavigateHome) {
+              e.preventDefault();
+              onNavigateHome();
+            }
+          }}
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -108,6 +115,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConcierge }) => {
             <a
               key={item.href}
               href={item.href}
+              onClick={(e) => {
+                if (onNavigateHome) {
+                  e.preventDefault();
+                  onNavigateHome(item.href.replace('#', ''));
+                }
+              }}
               style={{
                 color: 'var(--text-stone)',
                 textDecoration: 'none',

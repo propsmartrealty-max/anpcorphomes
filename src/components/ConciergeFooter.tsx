@@ -2,7 +2,11 @@ import React, { useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { ONGOING_PROJECTS } from '../data/projects';
 
-export const ConciergeFooter: React.FC = () => {
+interface ConciergeFooterProps {
+  onNavigate?: (path: '/disclaimer' | '/privacy-policy') => void;
+}
+
+export const ConciergeFooter: React.FC<ConciergeFooterProps> = ({ onNavigate }) => {
   const [submitted, setSubmitted] = useState(false);
   const [selectedProject, setSelectedProject] = useState(ONGOING_PROJECTS[0].name);
   const [form, setForm] = useState({ name: '', phone: '', email: '' });
@@ -239,20 +243,46 @@ export const ConciergeFooter: React.FC = () => {
             </div>
             <span>© {new Date().getFullYear()} ANP Corp. All architectural renders & specifications are curated for presentation.</span>
           </div>
-          <a
-            href="https://www.anpcorp.in/ongoing-projects"
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              color: 'var(--accent-bronze)',
-              textDecoration: 'none',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.35rem',
-            }}
-          >
-            Official Portal: anpcorp.in/ongoing-projects <ArrowUpRight size={13} />
-          </a>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
+            <a
+              href="/disclaimer"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('/disclaimer');
+                }
+              }}
+              style={{ color: 'var(--text-stone)', textDecoration: 'none', fontWeight: 500 }}
+            >
+              Disclaimer
+            </a>
+            <a
+              href="/privacy-policy"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('/privacy-policy');
+                }
+              }}
+              style={{ color: 'var(--text-stone)', textDecoration: 'none', fontWeight: 500 }}
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="https://www.anpcorp.in/ongoing-projects"
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                color: 'var(--accent-bronze)',
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+              }}
+            >
+              Official Portal: anpcorp.in/ongoing-projects <ArrowUpRight size={13} />
+            </a>
+          </div>
         </div>
       </div>
 
