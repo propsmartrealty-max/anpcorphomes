@@ -1,4 +1,4 @@
-export const onRequest: PagesFunction = async (context) => {
+export async function onRequest(context) {
   const url = new URL(context.request.url);
 
   // Enforce canonical apex domain (www -> apex 301)
@@ -43,4 +43,4 @@ export const onRequest: PagesFunction = async (context) => {
     statusText: response.statusText,
     headers,
   });
-};
+}

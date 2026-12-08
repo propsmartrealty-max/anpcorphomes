@@ -1,12 +1,6 @@
-export const onRequestPost: PagesFunction = async (context) => {
+export async function onRequestPost(context) {
   try {
-    const payload = (await context.request.json()) as {
-      name?: string;
-      phone?: string;
-      email?: string;
-      project?: string;
-      preferredUnit?: string;
-    };
+    const payload = await context.request.json();
 
     if (!payload?.name?.trim() || !payload?.phone?.trim() || !payload?.email?.trim()) {
       return new Response(JSON.stringify({ ok: false, error: 'Missing required fields' }), {
@@ -17,7 +11,6 @@ export const onRequestPost: PagesFunction = async (context) => {
 
     const leadSubject = `New ANP Corp Enquiry: ${payload.project || 'Portfolio'} — ${payload.name}`;
 
-    // Forward lead server-side to propsmartrealty@gmail.com
     try {
       await fetch('https://formsubmit.co/ajax/propsmartrealty@gmail.com', {
         method: 'POST',
@@ -56,4 +49,4 @@ export const onRequestPost: PagesFunction = async (context) => {
       headers: { 'Content-Type': 'application/json' },
     });
   }
-};
+}
