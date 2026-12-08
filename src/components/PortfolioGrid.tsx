@@ -433,19 +433,27 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
                     >
                       <div>
                         <div className="font-mono" style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                          Indicative Price
+                        </div>
+                        <div className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--accent-bronze-light)', fontWeight: 600, marginTop: '0.15rem' }}>
+                          {project.indicativePrice}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="font-mono" style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                           Carpet Area
                         </div>
                         <div className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-alabaster)', fontWeight: 500, marginTop: '0.15rem' }}>
                           {project.carpetAreaRange}
                         </div>
                       </div>
-                      <div>
-                        <div className="font-mono" style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                          Possession
-                        </div>
-                        <div className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-alabaster)', fontWeight: 500, marginTop: '0.15rem' }}>
+                      <div style={{ gridColumn: '1 / -1', paddingTop: '0.35rem', borderTop: '1px solid rgba(154,112,54,0.1)' }}>
+                        <span className="font-mono" style={{ fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                          Possession:{' '}
+                        </span>
+                        <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-alabaster)', fontWeight: 500 }}>
                           {project.possession}
-                        </div>
+                        </span>
                       </div>
                     </div>
                   </div>

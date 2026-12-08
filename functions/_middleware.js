@@ -28,7 +28,7 @@ export async function onRequest(context) {
   } else if (url.pathname === '/robots.txt') {
     headers.set('Content-Type', 'text/plain; charset=utf-8');
     headers.set('Cache-Control', 'public, max-age=3600');
-  } else if (url.pathname === '/sitemap.xml') {
+  } else if (url.pathname === '/sitemap.xml' || url.pathname === '/google-products-feed.xml') {
     headers.set('Content-Type', 'application/xml; charset=utf-8');
     headers.set('Cache-Control', 'public, max-age=3600');
   } else {

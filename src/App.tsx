@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CompareBar, CompareModal } from './components/CompareModal';
 import { ConciergeFooter } from './components/ConciergeFooter';
+import { ConsentBanner } from './components/ConsentBanner';
 import { CorridorsSection } from './components/CorridorsSection';
 import { EmiAndLegacySection } from './components/EmiAndLegacySection';
 import { FAQSection } from './components/FAQSection';
@@ -74,6 +75,61 @@ export function App() {
     } else {
       document.title = DEFAULT_TITLE;
       metaDesc?.setAttribute('content', DEFAULT_DESCRIPTION);
+    }
+
+    // Dynamic Google Product / Offer JSON-LD for active project route
+    const existing = document.getElementById('dynamic-product-jsonld');
+    if (activeProject) {
+      const ld = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Product',
+            name: `${activeProject.name} — ${activeProject.corridor}, Pune`,
+            description: activeProject.seoDescription,
+            image: `https://anpcorphomes.in${activeProject.heroImage}`,
+            brand: { '@type': 'Brand', name: 'ANP Corp' },
+            sku: activeProject.id,
+            offers: {
+              '@type': 'AggregateOffer',
+              priceCurrency: 'INR',
+              lowPrice: activeProject.lowPriceInr,
+              highPrice: activeProject.highPriceInr,
+              offerCount: activeProject.units.length,
+              availability:
+                activeProject.id === 'anp-new-launch-wakad'
+                  ? 'https://schema.org/PreOrder'
+                  : 'https://schema.org/InStock',
+              url: `https://anpcorphomes.in${activeProject.slug}`,
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://anpcorphomes.in/' },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'Ongoing Projects',
+                item: 'https://anpcorphomes.in/ongoing-projects/',
+              },
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: activeProject.name,
+                item: `https://anpcorphomes.in${activeProject.slug}`,
+              },
+            ],
+          },
+        ],
+      };
+      const script = existing || document.createElement('script');
+      script.id = 'dynamic-product-jsonld';
+      script.setAttribute('type', 'application/ld+json');
+      script.textContent = JSON.stringify(ld);
+      if (!existing) document.head.appendChild(script);
+    } else if (existing) {
+      existing.remove();
     }
   }, [route, activeProject]);
 
@@ -227,6 +283,7 @@ export function App() {
       )}
 
       <ConciergeFooter onNavigate={(path) => navigateTo(path)} />
+      <ConsentBanner onOpenPrivacy={() => navigateTo('/privacy-policy')} />
 
       {route === '/' && (
         <>

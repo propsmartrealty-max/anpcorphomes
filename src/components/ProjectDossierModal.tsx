@@ -188,8 +188,8 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({ projec
           className="modal-specs"
         >
           {[
+            { label: 'Indicative Price', value: project.indicativePrice },
             { label: 'Carpet Area', value: project.carpetAreaRange },
-            { label: 'Master Scale', value: `${project.scale} · ${project.elevation}` },
             { label: 'Possession', value: project.possession },
           ].map((spec) => (
             <div key={spec.label} style={{ padding: '1rem 1.5rem', borderRight: '1px solid rgba(154,112,54,0.14)' }}>
