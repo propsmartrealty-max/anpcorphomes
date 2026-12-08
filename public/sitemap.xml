@@ -26,6 +26,22 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://anpcorphomes.in/anp-corp-legacy/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://anpcorphomes.in/images/projects/completed-legacy.jpg</image:loc>
+      <image:title>ANP Corp Pune Delivered Legacy Since 1996</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://anpcorphomes.in/private-concierge/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://anpcorphomes.in/anp-new-launch-wakad/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -43,6 +59,14 @@
     <image:image>
       <image:loc>https://anpcorphomes.in/images/projects/privado-hero.jpg</image:loc>
       <image:title>ANP Privado Baner — Pan Card Club Road</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://anpcorphomes.in/images/plans/privado-master-plan.jpg</image:loc>
+      <image:title>ANP Privado Baner Official Master Plan Layout</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://anpcorphomes.in/images/plans/privado-elevation.jpg</image:loc>
+      <image:title>ANP Privado Baner Architectural Elevation</image:title>
     </image:image>
   </url>
   <url>
