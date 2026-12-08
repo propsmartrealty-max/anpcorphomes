@@ -283,8 +283,8 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ onBackHome, onNavi
               You have the right to request access to, correction of, or deletion of your personal
               data, or to opt out of future communications at any time. To exercise these rights,
               email{' '}
-              <a href="mailto:propsmartrealty@gmail.com" style={{ color: 'var(--accent-bronze)' }}>
-                propsmartrealty@gmail.com
+              <a href="mailto:concierge@anpcorphomes.in" style={{ color: 'var(--accent-bronze)' }}>
+                concierge@anpcorphomes.in
               </a>{' '}
               or call <span className="font-mono">+91 77440 09295</span>. Please also review our{' '}
               <button

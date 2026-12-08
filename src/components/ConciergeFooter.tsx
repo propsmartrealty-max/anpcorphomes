@@ -101,7 +101,7 @@ export const ConciergeFooter: React.FC<ConciergeFooterProps> = ({ onNavigate }) 
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <Mail size={16} style={{ color: 'var(--accent-bronze)' }} />
-                <span>propsmartrealty@gmail.com</span>
+                <span>concierge@anpcorphomes.in</span>
               </div>
               <div style={{ marginTop: '0.5rem' }}>
                 <a

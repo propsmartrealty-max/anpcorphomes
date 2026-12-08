@@ -42,7 +42,6 @@ export const onRequestPost: PagesFunction = async (context) => {
     return new Response(
       JSON.stringify({
         ok: true,
-        routedTo: 'propsmartrealty@gmail.com',
         receivedAt: new Date().toISOString(),
         project: payload.project || 'ANP Corp Portfolio',
       }),
