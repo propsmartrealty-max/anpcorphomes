@@ -45,8 +45,20 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({ projec
 
   if (!project) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    try {
+      await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...formData,
+          project: project.name,
+        }),
+      });
+    } catch {
+      // Fallback gracefully in static/dev environments
+    }
     setSubmitted(true);
   };
 

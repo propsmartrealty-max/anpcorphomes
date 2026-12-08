@@ -5,9 +5,22 @@ import { ONGOING_PROJECTS } from '../data/projects';
 export const ConciergeFooter: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
   const [selectedProject, setSelectedProject] = useState(ONGOING_PROJECTS[0].name);
+  const [form, setForm] = useState({ name: '', phone: '', email: '' });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    try {
+      await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...form,
+          project: selectedProject,
+        }),
+      });
+    } catch {
+      // Fallback gracefully in static/dev environments
+    }
     setSubmitted(true);
   };
 
@@ -129,6 +142,8 @@ export const ConciergeFooter: React.FC = () => {
                   required
                   type="text"
                   placeholder="Your Full Name"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
                   style={{
                     backgroundColor: 'var(--bg-obsidian)',
                     border: '1px solid var(--accent-bronze-border)',
@@ -142,6 +157,8 @@ export const ConciergeFooter: React.FC = () => {
                     required
                     type="tel"
                     placeholder="Mobile Number"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     style={{
                       backgroundColor: 'var(--bg-obsidian)',
                       border: '1px solid var(--accent-bronze-border)',
@@ -154,6 +171,8 @@ export const ConciergeFooter: React.FC = () => {
                     required
                     type="email"
                     placeholder="Email Address"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
                     style={{
                       backgroundColor: 'var(--bg-obsidian)',
                       border: '1px solid var(--accent-bronze-border)',
