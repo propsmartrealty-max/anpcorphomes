@@ -47,7 +47,6 @@ export interface Project {
   elevationImage?: string;
   locationMapImage?: string;
   galleryImages: { url: string; caption: string }[];
-  brochureUrl: string;
   architecturalStyle:
     | 'twin-spire'
     | 'sky-deck'
@@ -101,7 +100,6 @@ export const ONGOING_PROJECTS: Project[] = [
       { url: '/images/projects/ultimus-overview.jpg', caption: 'Vehicle-Free Podium & Rooftop Lifestyle' },
       { url: '/images/projects/memento-club1.jpg', caption: 'Multi-Tier Clubhouse & Pool Deck' },
     ],
-    brochureUrl: 'https://www.anpcorp.in/ongoing-projects',
     architecturalStyle: 'sky-deck',
     palette: {
       skyTop: '#0E1219',
@@ -232,7 +230,6 @@ export const ONGOING_PROJECTS: Project[] = [
       { url: '/images/plans/privado-theatre.jpg', caption: 'Private Luxe Cinema Theatre' },
       { url: '/images/projects/privado-overview.jpg', caption: 'Landscaped Podium & Arrival Court' },
     ],
-    brochureUrl: 'https://www.anpcorp.in/ANP-Privado-Brochure.pdf',
     architecturalStyle: 'twin-spire',
     palette: {
       skyTop: '#0E1219',
@@ -360,7 +357,6 @@ export const ONGOING_PROJECTS: Project[] = [
       { url: '/images/projects/universe-club1.jpg', caption: 'Infinity Pool & Sunken Lounge' },
       { url: '/images/projects/universe-club2.jpg', caption: 'Clubhouse & Landscape Terrace' },
     ],
-    brochureUrl: 'https://www.anpcorp.in/pdf/ANP%20Universe%20-%20Brochure.PDF',
     architecturalStyle: 'sky-deck',
     palette: {
       skyTop: '#0B131E',
@@ -485,7 +481,6 @@ export const ONGOING_PROJECTS: Project[] = [
       { url: '/images/projects/autograph-2.jpg', caption: 'Podium & Pergola Courtyards' },
       { url: '/images/projects/autograph-3.jpg', caption: 'Sky Deck & Leisure Lawns' },
     ],
-    brochureUrl: 'https://www.anpcorp.in/ANP%20Autograph%20Brochure.pdf',
     architecturalStyle: 'travertine-fins',
     palette: {
       skyTop: '#13100E',
@@ -610,7 +605,6 @@ export const ONGOING_PROJECTS: Project[] = [
       { url: '/images/projects/memento-club1.jpg', caption: 'Podium Lap Pool & Deck' },
       { url: '/images/projects/memento-club2.jpg', caption: 'Clubhouse Lounge & Fitness' },
     ],
-    brochureUrl: 'https://www.anpcorp.in/ANP%20Memento%20-%20E%20Brochure.pdf',
     architecturalStyle: 'podium-courtyard',
     palette: {
       skyTop: '#0F1418',
@@ -735,7 +729,6 @@ export const ONGOING_PROJECTS: Project[] = [
       { url: '/images/projects/ultimus-club1.jpg', caption: 'Sunken Bar & Pool Deck' },
       { url: '/images/projects/ultimus-club2.jpg', caption: 'Rooftop Recreation & Cricket Zone' },
     ],
-    brochureUrl: 'https://www.anpcorp.in/ANP%20Ultimus%20-%20Brochure.pdf',
     architecturalStyle: 'monolith-glass',
     palette: {
       skyTop: '#0D1017',
@@ -860,7 +853,6 @@ export const ONGOING_PROJECTS: Project[] = [
       { url: '/images/projects/atlantis-1.jpg', caption: 'Water-Court & Cabana Deck' },
       { url: '/images/projects/atlantis-2.jpg', caption: 'Arrival & Wellness Pavilion' },
     ],
-    brochureUrl: 'https://www.anpcorp.in/ANP%20Atlantis%20-%20Brochure.pdf',
     architecturalStyle: 'waterfront-step',
     palette: {
       skyTop: '#09151B',
@@ -985,7 +977,6 @@ export const ONGOING_PROJECTS: Project[] = [
       { url: '/images/projects/retreat-club1.jpg', caption: 'Rooftop Leisure Terrace' },
       { url: '/images/projects/retreat-club2.jpg', caption: 'Fitness & Lounge Studio' },
     ],
-    brochureUrl: 'https://www.anpcorp.in/ANP%20Retreat%20-%20E%20Brochure.pdf',
     architecturalStyle: 'boutique-terrace',
     palette: {
       skyTop: '#121318',
@@ -1076,7 +1067,6 @@ export const ONGOING_PROJECTS: Project[] = [
       { url: '/images/projects/bizsquare-key2.jpg', caption: 'Corporate Atrium & Lobby' },
       { url: '/images/projects/bizsquare-key3.jpg', caption: 'Grade-A Office Floor Plates' },
     ],
-    brochureUrl: 'https://www.anpcorp.in/ANP%20Landmark%20-%20Brochure.pdf',
     architecturalStyle: 'commercial-atrium',
     palette: {
       skyTop: '#0B0F17',
@@ -1181,7 +1171,6 @@ export const ONGOING_PROJECTS: Project[] = [
     galleryImages: [
       { url: '/images/projects/landmark-hero.jpg', caption: 'ANP Landmark — Wakad Commercial Facade' },
     ],
-    brochureUrl: 'https://www.anpcorp.in/ANP%20Landmark%20-%20Brochure.pdf',
     architecturalStyle: 'commercial-atrium',
     palette: { skyTop: '#0B0F17', skyBottom: '#1B2536', accent: '#C8A46B', glow: '#88C4FF' },
     narrative:
@@ -1271,7 +1260,6 @@ export const ONGOING_PROJECTS: Project[] = [
     galleryImages: [
       { url: '/images/projects/universe-comm-hero.jpg', caption: 'ANP Universe Commercial Towers — Balewadi' },
     ],
-    brochureUrl: 'https://www.anpcorp.in/pdf/ANP%20Universe%20-%20Brochure.PDF',
     architecturalStyle: 'commercial-atrium',
     palette: { skyTop: '#0B131E', skyBottom: '#1F2937', accent: '#C8A46B', glow: '#9AD4F5' },
     narrative:
@@ -1349,7 +1337,6 @@ export const ONGOING_PROJECTS: Project[] = [
     galleryImages: [
       { url: '/images/projects/qrate-hero.jpg', caption: 'ANP Qrate — Pimple Nilakh' },
     ],
-    brochureUrl: 'https://www.anpcorp.in/ongoing-projects',
     architecturalStyle: 'commercial-atrium',
     palette: { skyTop: '#121318', skyBottom: '#2A2521', accent: '#C8A46B', glow: '#F2C98A' },
     narrative:
@@ -1427,7 +1414,6 @@ export const ONGOING_PROJECTS: Project[] = [
     galleryImages: [
       { url: '/images/projects/thinq-hero.jpg', caption: 'ANP Thinq — Commercial Workspace' },
     ],
-    brochureUrl: 'https://www.anpcorp.in/ongoing-projects',
     architecturalStyle: 'commercial-atrium',
     palette: { skyTop: '#0D1017', skyBottom: '#232C33', accent: '#C8A46B', glow: '#88C4FF' },
     narrative:

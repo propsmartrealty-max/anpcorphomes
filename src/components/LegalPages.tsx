@@ -71,15 +71,11 @@ export const DisclaimerPage: React.FC<LegalPageProps> = ({ onBackHome, onNavigat
               1. Informational Purpose &amp; Identity Disclosure
             </h2>
             <p>
-              This website (<strong>anpcorphomes.in</strong>) is an independent informational and
-              marketing portal curated to showcase ongoing residential and commercial real estate
-              developments by ANP Corp across Pune West (Baner, Balewadi, Wakad, Tathawade, and
-              Pimple Nilakh). It is not the official corporate website of the developer (
-              <a href="https://www.anpcorp.in" target="_blank" rel="noreferrer" style={{ color: 'var(--accent-bronze)' }}>
-                anpcorp.in
-              </a>
-              ). All content, project summaries, and inquiry forms are intended solely for general
-              information and buyer assistance.
+              This website (<strong>anpcorphomes.in</strong>) is an informational real estate
+              portal curated to showcase ongoing residential and commercial developments across Pune
+              West (Baner, Balewadi, Wakad, Tathawade, and Pimple Nilakh). All content, project
+              summaries, and inquiry forms are intended solely for general information and buyer
+              assistance.
             </p>
           </section>
 
@@ -287,8 +283,8 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ onBackHome, onNavi
               You have the right to request access to, correction of, or deletion of your personal
               data, or to opt out of future communications at any time. To exercise these rights,
               email{' '}
-              <a href="mailto:concierge@anpcorp.in" style={{ color: 'var(--accent-bronze)' }}>
-                concierge@anpcorp.in
+              <a href="mailto:concierge@anpcorphomes.in" style={{ color: 'var(--accent-bronze)' }}>
+                concierge@anpcorphomes.in
               </a>{' '}
               or call <span className="font-mono">+91 20 6708 9900</span>. Please also review our{' '}
               <button

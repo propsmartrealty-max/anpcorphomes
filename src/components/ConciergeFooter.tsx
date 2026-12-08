@@ -101,7 +101,7 @@ export const ConciergeFooter: React.FC<ConciergeFooterProps> = ({ onNavigate }) 
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <Mail size={16} style={{ color: 'var(--accent-bronze)' }} />
-                <span>concierge@anpcorp.in</span>
+                <span>concierge@anpcorphomes.in</span>
               </div>
               <div style={{ marginTop: '0.5rem' }}>
                 <a
@@ -267,20 +267,6 @@ export const ConciergeFooter: React.FC<ConciergeFooterProps> = ({ onNavigate }) 
               style={{ color: 'var(--text-stone)', textDecoration: 'none', fontWeight: 500 }}
             >
               Privacy Policy
-            </a>
-            <a
-              href="https://www.anpcorp.in/ongoing-projects"
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                color: 'var(--accent-bronze)',
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-              }}
-            >
-              Official Portal: anpcorp.in/ongoing-projects <ArrowUpRight size={13} />
             </a>
           </div>
         </div>

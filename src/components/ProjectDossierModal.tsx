@@ -160,21 +160,19 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({ projec
               </div>
             </div>
 
-            <a
-              href={project.brochureUrl}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              type="button"
+              onClick={() => setActiveTab('inquiry')}
               className="btn-outline-bronze"
               style={{
                 padding: '0.6rem 1.1rem',
                 fontSize: '0.72rem',
-                textDecoration: 'none',
                 backgroundColor: 'rgba(250, 246, 240, 0.88)',
               }}
             >
               <FileText size={14} />
-              Official Brochure (PDF)
-            </a>
+              Request Brochure (PDF)
+            </button>
           </div>
         </div>
 
