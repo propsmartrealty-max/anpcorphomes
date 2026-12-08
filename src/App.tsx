@@ -21,6 +21,18 @@ const DEFAULT_TITLE =
 const DEFAULT_DESCRIPTION =
   'Explore ANP Corp’s ongoing residential and commercial projects across Pune West: ANP New Launch Wakad, ANP Privado Baner, ANP Universe & Atlantis Balewadi, ANP Autograph Punawale, ANP Memento, Ultimus, Retreat, Bizsquare, Landmark, THINQ & Commerce Centre.';
 
+const SECTION_PATHS: Record<string, string> = {
+  '/ongoing-projects': 'portfolio',
+  '/pune-west-corridors': 'corridors',
+  '/anp-corp-legacy': 'philosophy',
+  '/private-concierge': 'concierge',
+};
+
+function findSectionByPath(pathname: string): string | null {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  return SECTION_PATHS[clean] || null;
+}
+
 function findProjectByPath(pathname: string): Project | null {
   const clean = pathname.replace(/\/+$/, '') || '/';
   return ONGOING_PROJECTS.find((p) => p.slug.replace(/\/+$/, '') === clean) || null;
@@ -66,6 +78,12 @@ export function App() {
   }, [route, activeProject]);
 
   useEffect(() => {
+    const initialSection = findSectionByPath(window.location.pathname);
+    if (initialSection) {
+      setTimeout(() => {
+        document.getElementById(initialSection)?.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    }
     const onPopState = () => {
       const p = window.location.pathname;
       const proj = findProjectByPath(p);
@@ -75,6 +93,12 @@ export function App() {
       } else {
         setActiveProject(null);
         setRoute(normalizePath(p));
+        const sec = findSectionByPath(p);
+        if (sec) {
+          setTimeout(() => {
+            document.getElementById(sec)?.scrollIntoView({ behavior: 'smooth' });
+          }, 60);
+        }
       }
     };
     window.addEventListener('popstate', onPopState);
@@ -96,10 +120,11 @@ export function App() {
     }
   };
 
-  const navigateTo = (nextRoute: AppRoute, sectionId?: string) => {
+  const navigateTo = (nextRoute: AppRoute, sectionId?: string, cleanPath?: string) => {
     setActiveProject(null);
-    if (window.location.pathname !== nextRoute) {
-      window.history.pushState({}, '', nextRoute);
+    const targetUrl = cleanPath || nextRoute;
+    if (window.location.pathname !== targetUrl) {
+      window.history.pushState({}, '', targetUrl);
     }
     setRoute(nextRoute);
     if (sectionId) {
@@ -111,10 +136,13 @@ export function App() {
     }
   };
 
-  const scrollTo = (id: string) => {
+  const scrollTo = (id: string, cleanPath?: string) => {
     if (route !== '/') {
-      navigateTo('/', id);
+      navigateTo('/', id, cleanPath);
       return;
+    }
+    if (cleanPath && window.location.pathname !== cleanPath) {
+      window.history.pushState({}, '', cleanPath);
     }
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -139,8 +167,8 @@ export function App() {
       <div className="grain-overlay" aria-hidden="true" />
       <ScrollProgressBar />
       <Navbar
-        onOpenConcierge={() => scrollTo('concierge')}
-        onNavigateHome={(section) => navigateTo('/', section)}
+        onOpenConcierge={() => scrollTo('concierge', '/private-concierge/')}
+        onNavigateHome={(section, cleanPath) => navigateTo('/', section, cleanPath)}
       />
 
       {route === '/disclaimer' && (
@@ -160,7 +188,7 @@ export function App() {
       {route === '/' && (
         <main>
           <Hero
-            onExplorePortfolio={() => scrollTo('portfolio')}
+            onExplorePortfolio={() => scrollTo('portfolio', '/ongoing-projects/')}
             onSelectFlagship={() => openProjectDossier(ONGOING_PROJECTS[0])}
           />
 

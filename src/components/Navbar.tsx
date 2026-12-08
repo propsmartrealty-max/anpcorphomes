@@ -3,7 +3,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   onOpenConcierge: () => void;
-  onNavigateHome?: (hash?: string) => void;
+  onNavigateHome?: (sectionId?: string, cleanPath?: string) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenConcierge, onNavigateHome }) => {
@@ -17,10 +17,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConcierge, onNavigateHome 
   }, []);
 
   const navLinks = [
-    { label: 'Spotlight', href: '#spotlight' },
-    { label: 'Ongoing Portfolio', href: '#portfolio' },
-    { label: 'Pune Corridors', href: '#corridors' },
-    { label: 'Philosophy', href: '#philosophy' },
+    { label: 'New Launch', href: '/anp-new-launch-wakad/', section: 'spotlight' },
+    { label: 'Ongoing Projects', href: '/ongoing-projects/', section: 'portfolio' },
+    { label: 'Pune Corridors', href: '/pune-west-corridors/', section: 'corridors' },
+    { label: 'Legacy & Ethos', href: '/anp-corp-legacy/', section: 'philosophy' },
   ];
 
   return (
@@ -118,7 +118,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConcierge, onNavigateHome 
               onClick={(e) => {
                 if (onNavigateHome) {
                   e.preventDefault();
-                  onNavigateHome(item.href.replace('#', ''));
+                  onNavigateHome(item.section, item.href);
                 }
               }}
               style={{
@@ -183,7 +183,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConcierge, onNavigateHome 
             <a
               key={item.href}
               href={item.href}
-              onClick={() => setMobileOpen(false)}
+              onClick={(e) => {
+                setMobileOpen(false);
+                if (onNavigateHome) {
+                  e.preventDefault();
+                  onNavigateHome(item.section, item.href);
+                }
+              }}
               style={{
                 color: 'var(--text-alabaster)',
                 textDecoration: 'none',
