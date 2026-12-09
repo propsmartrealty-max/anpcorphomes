@@ -12,7 +12,7 @@ import { Navbar } from './components/Navbar';
 import { PhilosophySection } from './components/PhilosophySection';
 import { PortfolioGrid } from './components/PortfolioGrid';
 import { ProjectDossierModal } from './components/ProjectDossierModal';
-import { ArchitecturalMarquee, ScrollProgressBar, ScrollReveal } from './components/ScrollReveal';
+import { ArchitecturalMarquee, ScrollProgressBar, ScrollReveal, SectionDivider } from './components/ScrollReveal';
 import { CorridorName, ONGOING_PROJECTS, Project } from './data/projects';
 
 type AppRoute = '/' | '/disclaimer' | '/privacy-policy';
@@ -254,6 +254,8 @@ export function App() {
             <FlagshipSpotlight onSelectProject={openProjectDossier} />
           </ScrollReveal>
 
+          <SectionDivider />
+
           <ScrollReveal>
             <PortfolioGrid
               onSelectProject={openProjectDossier}
@@ -264,17 +266,25 @@ export function App() {
             />
           </ScrollReveal>
 
+          <SectionDivider />
+
           <ScrollReveal>
             <CorridorsSection onSelectCorridor={handleSelectCorridor} />
           </ScrollReveal>
+
+          <SectionDivider />
 
           <ScrollReveal>
             <EmiAndLegacySection />
           </ScrollReveal>
 
+          <SectionDivider />
+
           <ScrollReveal>
             <PhilosophySection />
           </ScrollReveal>
+
+          <SectionDivider />
 
           <ScrollReveal>
             <FAQSection />

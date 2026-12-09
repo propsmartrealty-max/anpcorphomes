@@ -49,13 +49,8 @@ export const EmiAndLegacySection: React.FC = () => {
           className="emi-legacy-grid"
         >
           {/* Left: Private Wealth & EMI Estimator */}
-          <div
-            style={{
-              backgroundColor: 'var(--bg-card)',
-              border: '1px solid var(--accent-bronze-border)',
-              padding: 'clamp(1.5rem, 3.5vw, 2.5rem)',
-            }}
-          >
+          <div className="arch-frame-double">
+            <div className="arch-frame-double-inner">
             <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--accent-bronze)', letterSpacing: '0.18em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
               <Calculator size={13} style={{ display: 'inline', marginRight: '6px' }} />
               Private Wealth &amp; EMI Planner
@@ -160,6 +155,7 @@ export const EmiAndLegacySection: React.FC = () => {
                 </div>
               </div>
             </div>
+            </div>
           </div>
 
           {/* Right: Delivered Legacy Showcase */}
@@ -190,9 +186,8 @@ export const EmiAndLegacySection: React.FC = () => {
               {DELIVERED_LANDMARKS.map((item) => (
                 <div
                   key={item.name}
+                  className="arch-panel"
                   style={{
-                    backgroundColor: 'var(--bg-card)',
-                    border: '1px solid var(--accent-bronze-border)',
                     padding: '1rem',
                   }}
                 >

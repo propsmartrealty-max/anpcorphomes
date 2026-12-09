@@ -53,12 +53,10 @@ export const FAQSection: React.FC = () => {
             return (
               <div
                 key={item.question}
+                className="arch-panel"
                 style={{
-                  backgroundColor: 'var(--bg-card)',
-                  border: isOpen
-                    ? '1px solid var(--accent-bronze)'
-                    : '1px solid var(--accent-bronze-border)',
-                  transition: 'border-color 0.25s ease',
+                  borderLeft: isOpen ? '3px solid var(--accent-bronze)' : '1px solid var(--accent-bronze-border)',
+                  transform: 'none',
                 }}
               >
                 <button

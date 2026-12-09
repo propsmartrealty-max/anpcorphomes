@@ -112,9 +112,9 @@ export const PhilosophySection: React.FC = () => {
             return (
               <div
                 key={pillar.number}
+                className="arch-panel"
                 style={{
                   backgroundColor: 'var(--bg-ivory-card)',
-                  border: '1px solid rgba(22, 20, 18, 0.1)',
                   padding: '2.25rem 1.75rem',
                   display: 'flex',
                   flexDirection: 'column',
@@ -186,9 +186,9 @@ export const PhilosophySection: React.FC = () => {
             {OFFICIAL_TESTIMONIALS.map((item) => (
               <div
                 key={item.project}
+                className="arch-panel"
                 style={{
                   backgroundColor: '#FAF6F0',
-                  border: '1px solid rgba(154, 112, 54, 0.22)',
                   padding: '1.75rem',
                   display: 'flex',
                   flexDirection: 'column',

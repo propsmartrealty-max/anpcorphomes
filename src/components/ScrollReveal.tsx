@@ -108,3 +108,30 @@ export const ArchitecturalMarquee: React.FC = () => {
     </div>
   );
 };
+
+export const SectionDivider: React.FC = () => (
+  <div
+    aria-hidden="true"
+    style={{
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: '1rem',
+      padding: '0 2rem',
+      backgroundColor: 'var(--bg-obsidian)',
+      position: 'relative',
+      height: '1px',
+    }}
+  >
+    <span
+      style={{
+        width: '10px',
+        height: '10px',
+        backgroundColor: 'var(--bg-obsidian)',
+        border: '1px solid var(--accent-bronze)',
+        transform: 'rotate(45deg)',
+        zIndex: 2,
+      }}
+    />
+  </div>
+);

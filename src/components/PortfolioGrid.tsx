@@ -280,26 +280,14 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
             {filteredProjects.map((project, idx) => (
               <article
                 key={project.id}
-                className="project-card"
+                className={`project-card arch-panel stagger-card ${project.id === 'anp-new-launch-wakad' ? 'priority-glow' : ''}`}
                 onClick={() => onSelectProject(project)}
                 style={{
-                  backgroundColor: 'var(--bg-card)',
-                  border: '1px solid var(--accent-bronze-border)',
                   display: 'flex',
                   flexDirection: 'column',
                   cursor: 'pointer',
-                  transition: 'transform 0.4s var(--ease-editorial), border-color 0.35s ease, box-shadow 0.4s ease',
                   overflow: 'hidden',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-6px)';
-                  e.currentTarget.style.borderColor = 'var(--accent-bronze)';
-                  e.currentTarget.style.boxShadow = '0 22px 48px rgba(94, 84, 72, 0.16)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.borderColor = 'var(--accent-bronze-border)';
-                  e.currentTarget.style.boxShadow = 'none';
+                  animationDelay: `${Math.min(idx * 45, 360)}ms`,
                 }}
               >
                 {/* Card Visual Header */}

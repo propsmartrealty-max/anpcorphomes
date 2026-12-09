@@ -107,15 +107,16 @@ export const FlagshipSpotlight: React.FC<FlagshipSpotlightProps> = ({ onSelectPr
           </button>
         </div>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(0, 1.1fr) minmax(0, 0.9fr)',
-            gap: '3.5rem',
-            alignItems: 'center',
-          }}
-          className="spotlight-grid"
-        >
+        <div className="arch-frame-double">
+          <div
+            className="arch-frame-double-inner spotlight-grid"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'minmax(0, 1.1fr) minmax(0, 0.9fr)',
+              gap: '3.5rem',
+              alignItems: 'center',
+            }}
+          >
           {/* Left Architectural Frame */}
           <div
             style={{
@@ -275,6 +276,7 @@ export const FlagshipSpotlight: React.FC<FlagshipSpotlightProps> = ({ onSelectPr
               Request Priority EOI &amp; Floor Plans
               <ArrowUpRight size={16} />
             </button>
+          </div>
           </div>
         </div>
       </div>

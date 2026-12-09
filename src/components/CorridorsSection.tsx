@@ -75,13 +75,14 @@ export const CorridorsSection: React.FC<CorridorsSectionProps> = ({ onSelectCorr
             </p>
 
             {/* Minimalist Vector Connectivity Diagram */}
-            <div
-              style={{
-                border: '1px solid var(--accent-bronze-border)',
-                backgroundColor: 'var(--bg-elevated)',
-                padding: '1.5rem',
-              }}
-            >
+            <div className="arch-frame-double">
+              <div
+                style={{
+                  border: '1px solid rgba(154, 112, 54, 0.18)',
+                  backgroundColor: 'var(--bg-elevated)',
+                  padding: '1.5rem',
+                }}
+              >
               <div
                 className="font-mono"
                 style={{
@@ -118,6 +119,7 @@ export const CorridorsSection: React.FC<CorridorsSectionProps> = ({ onSelectCorr
                   </div>
                 ))}
               </div>
+              </div>
             </div>
           </div>
 
@@ -133,26 +135,14 @@ export const CorridorsSection: React.FC<CorridorsSectionProps> = ({ onSelectCorr
             {CORRIDORS.map((corridor, idx) => (
               <div
                 key={corridor.name}
+                className="arch-panel"
                 onClick={() => onSelectCorridor(corridor.name)}
                 style={{
-                  backgroundColor: 'var(--bg-card)',
-                  border: '1px solid var(--accent-bronze-border)',
                   padding: '2rem',
                   cursor: 'pointer',
-                  transition: 'all 0.35s var(--ease-editorial)',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--accent-bronze)';
-                  e.currentTarget.style.backgroundColor = '#F5EFE6';
-                  e.currentTarget.style.transform = 'translateY(-4px)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--accent-bronze-border)';
-                  e.currentTarget.style.backgroundColor = 'var(--bg-card)';
-                  e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
                 <div>
