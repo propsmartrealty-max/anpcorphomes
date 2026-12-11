@@ -54,28 +54,38 @@ export function App() {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
 
-  // Sync dynamic <title> & <meta name="description"> for Google SEO compliance
+  // Sync dynamic <title>, <meta name="description">, <link rel="canonical"> & og:url for Google SEO compliance
   useEffect(() => {
     const metaDesc = document.querySelector('meta[name="description"]');
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    let targetUrl = 'https://anpcorphomes.in/';
+
     if (route === '/disclaimer') {
       document.title = 'Disclaimer & MahaRERA Notice | ANP Corp Homes Pune';
       metaDesc?.setAttribute(
         'content',
         'Official MahaRERA verification notice, artistic impression disclaimer, and legal terms for ANP Corp Homes Pune.'
       );
+      targetUrl = 'https://anpcorphomes.in/disclaimer';
     } else if (route === '/privacy-policy') {
       document.title = 'Privacy Policy | ANP Corp Homes Pune';
       metaDesc?.setAttribute(
         'content',
         'Privacy Policy, inquiry data protection, and Google advertising cookie disclosures for ANP Corp Homes Pune.'
       );
+      targetUrl = 'https://anpcorphomes.in/privacy-policy';
     } else if (activeProject) {
       document.title = activeProject.seoTitle;
       metaDesc?.setAttribute('content', activeProject.seoDescription);
+      targetUrl = `https://anpcorphomes.in${activeProject.slug}`;
     } else {
       document.title = DEFAULT_TITLE;
       metaDesc?.setAttribute('content', DEFAULT_DESCRIPTION);
     }
+
+    canonical?.setAttribute('href', targetUrl);
+    ogUrl?.setAttribute('content', targetUrl);
 
     // Dynamic Google Product / Offer JSON-LD for active project route
     const existing = document.getElementById('dynamic-product-jsonld');
