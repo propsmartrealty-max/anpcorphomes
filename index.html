@@ -12,6 +12,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="https://anpcorphomes.in/" />
+    <link rel="preload" as="image" href="/images/projects/privado-hero.jpg" fetchpriority="high" />
 
     <!-- Google Consent Mode v2 Default -->
     <script>
@@ -52,8 +53,10 @@
         "@graph": [
           {
             "@type": "WebSite",
+            "@id": "https://anpcorphomes.in/#website",
             "name": "ANP Corp Homes Pune",
             "url": "https://anpcorphomes.in/",
+            "publisher": { "@id": "https://anpcorphomes.in/#organization" },
             "potentialAction": {
               "@type": "SearchAction",
               "target": "https://anpcorphomes.in/ongoing-projects/?q={search_term_string}",
@@ -62,6 +65,7 @@
           },
           {
             "@type": ["RealEstateAgent", "LocalBusiness"],
+            "@id": "https://anpcorphomes.in/#organization",
             "name": "ANP Corp",
             "url": "https://anpcorphomes.in/",
             "image": "https://anpcorphomes.in/images/projects/privado-hero.jpg",
